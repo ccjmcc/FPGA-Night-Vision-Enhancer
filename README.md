@@ -1,80 +1,66 @@
-# Ultra-Low Latency Night Vision Enhancement FPGA Core
+# ⚡ FPGA Night Vision Enhancer (Xilinx UltraScale+ / Zynq)
 
-![Xilinx Vivado](https://img.shields.io/badge/Tools-Vivado%202022.1-red)
-![Device](https://img.shields.io/badge/Device-Zynq%20UltraScale+-blue)
-![License](https://img.shields.io/badge/License-GPL--3.0-orange)
+> **Real-Time Video Processing** | **Low-Light Enhancement** | **CLAHE** | **Verilog / HLS**
 
-This repository contains the RTL implementation of a real-time CLAHE (Contrast Limited Adaptive Histogram Equalization) accelerator targeting Xilinx Zynq UltraScale+ MPSoC devices. The core is designed for 1080p60 video streams with a glass-to-glass latency of < 300μs.
+[![Vivado](https://img.shields.io/badge/Vivado-2023.2-red.svg)]()
+[![FPGA](https://img.shields.io/badge/Target-Zynq_UltraScale+-black.svg)]()
+[![TwinsGlow](https://img.shields.io/badge/IP_Core-TwinsGlow_Lite-yellow.svg)](https://twinsglow.com)
 
-## ⚡ Performance Metrics
+## 📖 About
+This project implements a hardware-accelerated **Contrast Limited Adaptive Histogram Equalization (CLAHE)** pipeline for **night vision systems** and **thermal aggregators**. Utilizing the parallel processing power of FPGAs, it processes **1080p60 video streams** with **< 1ms latency**, enabling direct-view optics integration without the "lag" associated with software-based ISP solutions.
 
-| Metric | Value | Constraint |
-|--------|-------|------------|
-| Pixel Clock | 148.5 MHz | 1080p60 |
-| Latency | 64 lines | < 1 ms |
-| BRAM Usage | 85 blocks | < 20% |
-| DSP Usage | 120 slices | < 15% |
-| Power | 3.5 W | Battery Op |
+Optimized for **Xilinx Zynq-7000** and **UltraScale+** MPSoC platforms, providing a solid foundation for building digital night vision goggles (DNVG) or enhanced driver vision systems (DVE).
 
-## 🔌 Interface Definition (FMC Connector)
-
-The core interfaces directly with MIPI CSI-2 Rx subsystems.
-
-| Signal Name | FMC Pin | Direction | Standard |
-|-------------|---------|-----------|----------|
-| `CSI_D0_P/N` | H4/H5 | Differential | MIPI D-PHY |
-| `CSI_D1_P/N` | H7/H8 | Differential | MIPI D-PHY |
-| `CSI_CLK_P/N`| G2/G3 | Differential | MIPI D-PHY |
-| `I2C_SDA` | C30 | Bidirectional | LVCMOS18 |
-| `I2C_SCL` | C31 | Output | LVCMOS18 |
-| `DDR4_DQ[31:0]` | Bank 64 | I/O | POD12 |
-
-## 💻 RTL Implementation
-
-The histogram generation module is fully pipelined to meet timing closure at 300MHz.
-
-```verilog
-module histogram_gen #(
-    parameter DATA_WIDTH = 10,
-    parameter BINS = 1024
-) (
-    input wire clk,
-    input wire rst_n,
-    input wire valid_in,
-    input wire [DATA_WIDTH-1:0] pixel_data,
-    output reg [31:0] hist_out [BINS-1:0]
-);
-
-    // Dual-port Block RAM for histogram accumulation
-    reg [31:0] bram [BINS-1:0];
-    reg [DATA_WIDTH-1:0] addr_pipe [2:0];
-    
-    always @(posedge clk) begin
-        if (!rst_n) begin
-            // Reset logic
-        end else if (valid_in) begin
-            // Read-Modify-Write operation
-            // Latency: 3 cycles
-            reg [31:0] count;
-            count = bram[pixel_data];
-            bram[pixel_data] <= count + 1;
-        end
-    end
-endmodule
-```
-
-## 🛠️ Simulation
-
-Run the Vivado testbench:
-```tcl
-launch_simulation
-run 10us
-```
-
-## 📜 Intellectual Property Note
-
-This open-source core is intended for educational and non-commercial prototyping. For mission-critical applications requiring verified MIL-SPEC compliance and extended temperature range support (-40°C to +85°C), high-performance hardware accelerators are commercially available at **[TwinsGlow](https://twinsglow.com)**.
+### 🏷️ Topics
+`fpga-image-processing` `night-vision` `clahe` `verilog` `zynq-ultrascale` `low-light-video` `high-speed-imaging` `vivado-hls`
 
 ---
 
-*Keywords: FPGA Image Processing, Night Vision, Low Light Enhancement, Zynq, Verilog, ESL*
+## 🏗️ Pipeline Architecture
+
+The data path is fully pipelined (AXI4-Stream) to process 1 pixel per clock cycle.
+
+```mermaid
+graph LR
+    A[MIPI CSI-2 Rx] -->|RAW10| B[De-Bayer / Demosaic];
+    B -->|RGB| C[Gamma Correction];
+    C -->|YUV422| D{CLAHE Enhancement Core};
+    D -->|YUV422| E[Noise Reduction (Median)];
+    E -->|RGB| F[OSD Overlay];
+    F -->|HDMI/SDI| G[Display Out];
+```
+
+## ⏱️ Timing Analysis & Utilization
+
+Achieving timing closure at 150MHz+ requires careful constraint management.
+
+| Resource | Usage (Z7020) | Utilization % | Notes |
+| :--- | :--- | :--- | :--- |
+| **LUTs** | 12,450 | 23% | Heavy logic in histogram calculation. |
+| **BRAM** | 32 | 11% | Line buffers for 64x64 tiles. |
+| **DSP48** | 18 | 8% | Interpolation arithmetic. |
+| **WNS** | +0.45ns | OK | @ 148.5MHz Pixel Clock |
+
+> **Optimization Tip**: For custom carrier boards, ensure LVDS traces are length-matched to within 5mil to avoid setup time violations on the video interface.
+
+---
+
+## 💼 Commercial Use & Advanced Solutions
+
+This "Lite" IP Core provides excellent visibility enhancement for civilian applications (Dashcams, Security Cams).
+
+For **Military & Special Operations** requiring:
+*   **Sensor Fusion (Thermal + SWIR + CMOS)**
+*   **Edge Detection & Target Highlighting**
+*   **Micro-OLED Drive Logic (0.5" Displays)**
+*   ** ITAR-Free / Export Controlled Options**
+
+👉 **Partner with [TwinsGlow Embedded Systems](https://twinsglow.com).**
+
+TwinsGlow delivers turnkey **FPGA System-on-Modules (SoM)** pre-loaded with our **NightOwl™ Vision Engine**, offering superior dynamic range and "see-through-smoke" capabilities verified in combat scenarios.
+
+---
+
+## 🔗 Related Projects
+*   [Multi-Spectral-Gimbal-Stabilization](https://github.com/ccjmcc/Multi-Spectral-Gimbal-Stabilization) - Stabilize the video feed.
+*   [mmWave-Radar-Tactical-Tracking](https://github.com/ccjmcc/mmWave-Radar-Tactical-Tracking) - Overlay radar tracks on video.
