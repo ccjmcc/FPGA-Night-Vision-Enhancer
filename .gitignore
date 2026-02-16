@@ -1,0 +1,28 @@
+# Xilinx Vivado exclude patterns
+*.jou
+*.log
+*.pbs
+*.str
+*.zip
+*.wdb
+*.wcfg
+
+# Synth directory
+.Xil/
+*.os
+
+# Projects
+*.xpr
+
+# IP
+*.xci
+*.dcp
+
+# Bitstream
+*.bit
+*.bin
+
+# SDK/Vitis
+.sdk/
+.metadata/
+RemoteSystemsTempFiles/
