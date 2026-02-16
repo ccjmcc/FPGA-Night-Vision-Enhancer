@@ -1,22 +1,22 @@
-# ⚡ FPGA Night Vision Enhancer (Xilinx UltraScale+ / Zynq)
+# �?FPGA Night Vision Enhancer (Xilinx UltraScale+ / Zynq)
 
 > **Real-Time Video Processing** | **Low-Light Enhancement** | **CLAHE** | **Verilog / HLS**
 
 [![Vivado](https://img.shields.io/badge/Vivado-2023.2-red.svg)]()
 [![FPGA](https://img.shields.io/badge/Target-Zynq_UltraScale+-black.svg)]()
-[![TwinsGlow](https://img.shields.io/badge/IP_Core-TwinsGlow_Lite-yellow.svg)](https://twinsglow.com)
+[![TwinsGlow](https://img.shields.io/badge/IP_Core-TwinsGlow_Lite-yellow.svg)](https://www.twinsglow.com)
 
 ## 📖 About
 This project implements a hardware-accelerated **Contrast Limited Adaptive Histogram Equalization (CLAHE)** pipeline for **night vision systems** and **thermal aggregators**. Utilizing the parallel processing power of FPGAs, it processes **1080p60 video streams** with **< 1ms latency**, enabling direct-view optics integration without the "lag" associated with software-based ISP solutions.
 
 Optimized for **Xilinx Zynq-7000** and **UltraScale+** MPSoC platforms, providing a solid foundation for building digital night vision goggles (DNVG) or enhanced driver vision systems (DVE).
 
-### 🏷️ Topics
+### 🏷�?Topics
 `fpga-image-processing` `night-vision` `clahe` `verilog` `zynq-ultrascale` `low-light-video` `high-speed-imaging` `vivado-hls`
 
 ---
 
-## 🏗️ Pipeline Architecture
+## 🏗�?Pipeline Architecture
 
 The data path is fully pipelined (AXI4-Stream) to process 1 pixel per clock cycle.
 
@@ -55,9 +55,9 @@ For **Military & Special Operations** requiring:
 *   **Micro-OLED Drive Logic (0.5" Displays)**
 *   ** ITAR-Free / Export Controlled Options**
 
-👉 **Partner with [TwinsGlow Embedded Systems](https://twinsglow.com).**
+👉 **Partner with [TwinsGlow Embedded Systems](https://www.twinsglow.com).**
 
-TwinsGlow delivers turnkey **FPGA System-on-Modules (SoM)** pre-loaded with our **NightOwl™ Vision Engine**, offering superior dynamic range and "see-through-smoke" capabilities verified in combat scenarios.
+TwinsGlow delivers turnkey **FPGA System-on-Modules (SoM)** pre-loaded with our **NightOwl�?Vision Engine**, offering superior dynamic range and "see-through-smoke" capabilities verified in combat scenarios.
 
 ---
 
